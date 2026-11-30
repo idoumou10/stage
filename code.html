@@ -1,13 +1,435 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Connexion | Atelier</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #172033;
+            background: #f5f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+            background:
+                radial-gradient(ellipse at 12% 10%, rgba(116, 139, 255, 0.12), transparent 36%),
+                #f5f7fb;
+        }
+
+        .login-shell {
+            width: min(100%, 1040px);
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid #e8ebf2;
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 24px 80px rgba(27, 38, 70, 0.11);
+        }
+
+        .welcome-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            padding: 42px;
+            color: #fff;
+            background: linear-gradient(145deg, #253d91 0%, #465bd1 55%, #6d68df 100%);
+        }
+
+        .welcome-panel::before,
+        .welcome-panel::after {
+            position: absolute;
+            content: "";
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-panel::before {
+            width: 430px;
+            height: 430px;
+            right: -210px;
+            top: 130px;
+        }
+
+        .welcome-panel::after {
+            width: 330px;
+            height: 330px;
+            right: -160px;
+            top: 180px;
+        }
+
+        .brand {
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 17px;
+        }
+
+        .welcome-copy {
+            z-index: 1;
+            max-width: 390px;
+            margin: auto 0;
+            padding: 56px 0;
+        }
+
+        .eyebrow {
+            margin: 0 0 17px;
+            color: #d3dcff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .welcome-copy h1 {
+            margin: 0;
+            font-size: clamp(36px, 4vw, 48px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+        }
+
+        .welcome-copy p:last-child {
+            max-width: 340px;
+            margin: 20px 0 0;
+            color: #e0e5ff;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .panel-footer {
+            z-index: 1;
+            margin: 0;
+            color: #d3dcff;
+            font-size: 12px;
+        }
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 54px clamp(28px, 6vw, 76px);
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 370px;
+        }
+
+        .form-heading {
+            margin-bottom: 34px;
+        }
+
+        .form-heading h2 {
+            margin: 0;
+            color: #172033;
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .form-heading p {
+            margin: 9px 0 0;
+            color: #7a8497;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 21px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #343e52;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .field input {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            border: 1px solid #dfe4ed;
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: #172033;
+            font: inherit;
+            font-size: 14px;
+            transition: border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        .field input::placeholder {
+            color: #a4adbb;
+        }
+
+        .field input:focus {
+            border-color: #5368d8;
+            box-shadow: 0 0 0 3px rgba(83, 104, 216, 0.13);
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 56px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            display: grid;
+            place-items: center;
+            padding: 5px;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #768197;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            color: #3448b4;
+        }
+
+        .password-toggle:focus-visible,
+        a:focus-visible,
+        button:focus-visible,
+        input[type="checkbox"]:focus-visible {
+            outline: 3px solid rgba(83, 104, 216, 0.32);
+            outline-offset: 3px;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 4px 0 25px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #626d80;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            accent-color: #4b5fd1;
+        }
+
+        a {
+            color: #465bd1;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 49px;
+            border: 0;
+            border-radius: 9px;
+            background: #465bd1;
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 150ms ease, transform 150ms ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-1px);
+            background: #394dbd;
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .form-message {
+            min-height: 20px;
+            margin: 12px 0 0;
+            color: #a13e3e;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .signup-prompt {
+            margin: 23px 0 0;
+            color: #7a8497;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 18px 14px;
+            }
+
+            .login-shell {
+                max-width: 500px;
+                min-height: auto;
+                grid-template-columns: 1fr;
+                border-radius: 18px;
+            }
+
+            .welcome-panel {
+                min-height: 200px;
+                padding: 25px 28px;
+            }
+
+            .welcome-copy {
+                padding: 28px 0 12px;
+            }
+
+            .welcome-copy h1 {
+                max-width: 360px;
+                font-size: 32px;
+            }
+
+            .welcome-copy p:last-child,
+            .panel-footer {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 36px 28px 32px;
+            }
+
+            .form-heading {
+                margin-bottom: 27px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <h2>idoumou is dunnky</h2>
-    <h1>بعؤن ع</h1>
+    <main class="login-shell">
+        <section class="welcome-panel" aria-label="Bienvenue">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>Atelier</span>
+            </div>
+            <div class="welcome-copy">
+                <p class="eyebrow">Votre espace, simplement</p>
+                <h1>Ravi de vous revoir.</h1>
+                <p>Connectez-vous pour retrouver vos projets et continuer là où vous vous êtes arrêté.</p>
+            </div>
+            <p class="panel-footer">© 2026 Atelier. Tous droits réservés.</p>
+        </section>
+
+        <section class="form-panel" aria-labelledby="login-title">
+            <form class="login-form" id="login-form">
+                <header class="form-heading">
+                    <h2 id="login-title">Connexion</h2>
+                    <p>Entrez vos identifiants pour accéder à votre compte.</p>
+                </header>
+
+                <div class="field">
+                    <label for="email">Adresse e-mail</label>
+                    <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Mot de passe</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+                        <button class="password-toggle" id="password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember" for="remember">
+                        <input id="remember" name="remember" type="checkbox">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="mailto:support@atelier.example?subject=Mot%20de%20passe%20oubli%C3%A9">Mot de passe oublié ?</a>
+                </div>
+
+                <button class="submit-button" type="submit">Se connecter</button>
+                <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                <p class="signup-prompt">Vous n'avez pas de compte ? <a href="mailto:support@atelier.example?subject=Cr%C3%A9ation%20de%20compte">Créer un compte</a></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const passwordToggle = document.getElementById("password-toggle");
+        const loginForm = document.getElementById("login-form");
+        const formMessage = document.getElementById("form-message");
+
+        passwordToggle.addEventListener("click", () => {
+            const isVisible = passwordInput.type === "text";
+            passwordInput.type = isVisible ? "password" : "text";
+            passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+            passwordToggle.setAttribute("aria-label", isVisible ? "Afficher le mot de passe" : "Masquer le mot de passe");
+        });
+
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            formMessage.textContent = "Le formulaire est prêt. Connectez-le à votre service d'authentification pour activer la connexion.";
+        });
+    </script>
 </body>
 </html>
